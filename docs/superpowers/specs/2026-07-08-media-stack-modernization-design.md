@@ -47,10 +47,18 @@ Driving goals (from the user):
 
 ### Out of scope (deferred)
 - **Tdarr / bulk transcoding** — pointless/harmful on CPU-only.
-- **Intel transcode card** (QuickSync/Arc A310) — separate hardware track. On
-  Linux, Intel is strongly preferred over NVIDIA to avoid the driver pain the
-  user has hit; passthrough is just `/dev/dri`, no proprietary blob. ErsatzTV
-  playback smoothness is the main thing gated on this.
+- **Transcoding hardware.** Host CPU is an **Intel i7-4790 (Haswell, HD Graphics
+  4600)**; `/dev/dri/renderD128` is already exposed and the `plex` user is already
+  in `render` (GID 109) + `video`. So **free QuickSync H.264 hardware transcoding
+  is available now** — enable Plex Pass + hardware acceleration in Plex. Limits:
+  Haswell is **H.264-only** — no HEVC/H.265, 4K, VP9, or AV1 hardware transcode
+  (those fall back to CPU software).
+  - **Intel Arc A310 ruled out on this board:** Arc requires Resizable BAR, which
+    Haswell-era (8/9-series) chipsets lack. Do not pair an Arc card with this host.
+  - **HEVC/4K hardware path = platform refresh** (a modern Intel iGPU such as
+    12th/13th-gen UHD 770 does HEVC + AV1), not a GPU on the 2014 board. Deferred.
+  - ErsatzTV (and any transcoding container) should map `/dev/dri` and
+    `group_add: ["109"]` to use the iGPU.
 - Changes to Plex itself (native, not containerized).
 
 ## 4. New services
