@@ -1,0 +1,31 @@
+{
+    "version": 1,
+    "description": "Secret access policy for Copilot, Claude, and Codex",
+    "applies_to": [
+        "copilot",
+        "claude",
+        "codex"
+    ],
+    "forbidden": {
+        "files": [
+            ".env.local",
+            "*.env.local",
+            "**/.env.local",
+            "**/*.env.local"
+        ],
+        "actions": [
+            "read",
+            "search",
+            "extract",
+            "print",
+            "summarize",
+            "transform",
+            "include_in_logs",
+            "include_in_diagnostics",
+            "include_in_archives"
+        ]
+    },
+    "policy": {
+        "if_required": "request_minimum_non_secret_values_or_redacted_output"
+    }
+}

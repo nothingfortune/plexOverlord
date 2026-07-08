@@ -1,0 +1,33 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify Docker Compose is available
+        run: docker compose version
+
+      - name: Validate Compose configuration
+        run: ENV_FILE="$GITHUB_WORKSPACE/.env.example" make validate
+
+      - name: Syntax check scripts
+        run: |
+          for script in scripts/*.sh; do
+            bash -n "$script"
+          done
+
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: ShellCheck scripts
+        run: shellcheck scripts/*.sh

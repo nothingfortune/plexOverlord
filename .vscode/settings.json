@@ -1,0 +1,14 @@
+{
+    "files.exclude": {
+        "**/.env.local": true,
+        "**/*.env.local": true
+    },
+    "search.exclude": {
+        "**/.env.local": true,
+        "**/*.env.local": true
+    },
+    "files.watcherExclude": {
+        "**/.env.local": true,
+        "**/*.env.local": true
+    }
+}

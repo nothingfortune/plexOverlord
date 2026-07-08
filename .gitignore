@@ -1,0 +1,13 @@
+# Local environment and secrets
+.env.local
+.env
+*.env.local
+*.env.private
+
+# Runtime and backups
+backups/*
+!backups/.gitkeep
+*.log
+
+# macOS
+.DS_Store
